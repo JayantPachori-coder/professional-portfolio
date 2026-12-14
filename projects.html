@@ -1,0 +1,1448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d0a">
+
+<title>Projects | Jayant Pachori</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+:root {
+    --bg: #100d0a;
+    --bg-soft: #17120e;
+    --card: #19140f;
+    --cream: #f1e8d9;
+    --muted: #a99c8a;
+    --gold: #c49a63;
+    --gold-light: #e0bd8d;
+    --border: rgba(196,154,99,0.22);
+
+    --serif: 'Playfair Display', serif;
+    --sans: 'DM Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -180px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: rgba(196,154,99,0.055);
+    filter: blur(130px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -220px;
+    left: -180px;
+    width: 450px;
+    height: 450px;
+    background: rgba(196,154,99,0.035);
+    filter: blur(120px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    height: 82px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    background: rgba(16,13,10,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(196,154,99,0.13);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+
+    font-family: var(--serif);
+    font-size: 15px;
+
+    transform: rotate(-45deg);
+}
+
+.logo-mark span {
+    transform: rotate(45deg);
+}
+
+.logo-text {
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: .4px;
+}
+
+.logo-text span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 33px;
+}
+
+.nav-links a {
+    position: relative;
+
+    color: #bdb1a1;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    transition: .3s;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 1px;
+    left: 0;
+    bottom: -7px;
+    background: var(--gold);
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold-light);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main {
+    width: 100%;
+    max-width: 1320px;
+    padding: 75px 8% 30px;
+    margin: auto;
+
+    animation: pageEnter .8s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   PAGE INTRO
+========================= */
+
+.page-intro {
+    max-width: 760px;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    margin-bottom: 17px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 29px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.page-intro h1 {
+    font-family: var(--serif);
+    font-size: clamp(35px, 4.2vw, 51px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 17px;
+}
+
+.page-intro h1 span {
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.intro-line {
+    width: 55px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 20px;
+}
+
+.page-intro p {
+    max-width: 700px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.95;
+    font-weight: 300;
+}
+
+/* =========================
+   FEATURED HIGHLIGHT
+========================= */
+
+.featured-highlight {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 24px 27px;
+    margin-bottom: 60px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(196,154,99,0.10),
+        rgba(196,154,99,0.025)
+    );
+
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 3px;
+}
+
+.highlight-icon {
+    width: 47px;
+    height: 47px;
+    min-width: 47px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(196,154,99,0.4);
+    color: var(--gold-light);
+    font-size: 18px;
+}
+
+.highlight-content h3 {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.highlight-content p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.projects-section {
+    margin-top: 65px;
+}
+
+.section-heading {
+    margin-bottom: 27px;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 400;
+}
+
+.section-heading h2 span {
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 8px;
+}
+
+/* =========================
+   PROJECT GRID
+========================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 19px;
+}
+
+/* =========================
+   PROJECT CARDS
+========================= */
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    padding: 26px 25px;
+
+    background: rgba(255,255,255,0.018);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    overflow: hidden;
+    transition: .35s ease;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: .35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(196,154,99,0.5);
+    background: rgba(196,154,99,0.045);
+}
+
+.project-card:hover::before {
+    width: 100%;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.project-icon {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(196,154,99,0.35);
+    color: var(--gold-light);
+    font-size: 17px;
+}
+
+.project-number {
+    color: rgba(196,154,99,0.55);
+    font-family: var(--serif);
+    font-size: 23px;
+}
+
+.project-category {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.project-card h3 {
+    font-family: var(--serif);
+    color: var(--cream);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.95;
+    margin-bottom: 20px;
+}
+
+/* PROJECT DETAILS */
+
+.project-details {
+    margin: 0 0 20px;
+    padding: 14px 15px;
+
+    background: rgba(196,154,99,0.045);
+    border-left: 2px solid rgba(196,154,99,0.5);
+}
+
+.project-details h4 {
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.project-details ul {
+    padding-left: 15px;
+}
+
+.project-details li {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+    padding-left: 3px;
+}
+
+/* TECH STACK */
+
+.tech-stack {
+    margin-top: auto;
+    margin-bottom: 21px;
+}
+
+.tech-stack h4 {
+    color: #d8c9b5;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 11px;
+    letter-spacing: .5px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tech-tags span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 9px;
+
+    background: rgba(196,154,99,0.055);
+    border: 1px solid rgba(196,154,99,0.17);
+
+    color: #c6b7a4;
+    font-size: 9px;
+    font-weight: 500;
+    border-radius: 2px;
+
+    transition: .25s;
+}
+
+.tech-tags span:hover {
+    color: var(--gold-light);
+    border-color: var(--gold);
+    background: rgba(196,154,99,0.12);
+}
+
+/* PROJECT FOOTER */
+
+.project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 17px;
+    border-top: 1px solid rgba(196,154,99,0.14);
+}
+
+.project-type {
+    color: #9e907e;
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.project-link i {
+    font-size: 10px;
+    transition: .3s;
+}
+
+.project-link:hover {
+    color: white;
+}
+
+.project-link:hover i {
+    transform: translateX(4px);
+}
+
+/* =========================
+   PROJECT NOTE
+========================= */
+
+.project-note {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+
+    margin-top: 35px;
+    padding: 19px 21px;
+
+    background: rgba(255,255,255,0.015);
+    border: 1px solid rgba(196,154,99,0.15);
+}
+
+.project-note i {
+    color: var(--gold);
+    font-size: 15px;
+    margin-top: 3px;
+}
+
+.project-note p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    margin-top: 85px;
+    padding: 25px 0 15px;
+    text-align: center;
+    border-top: 1px solid rgba(196,154,99,0.15);
+}
+
+.footer p {
+    color: #8e8171;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.footer span {
+    color: var(--gold);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1000px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .main {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:760px) {
+
+    .navbar {
+        height: 72px;
+        padding: 0 6%;
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+
+        padding: 22px 6%;
+        background: rgba(16,13,10,0.98);
+        border-bottom: 1px solid var(--border);
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 23px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .main {
+        padding: 55px 6% 25px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-intro h1 {
+        font-size: 37px;
+    }
+
+    .projects-section {
+        margin-top: 52px;
+    }
+
+}
+
+@media(max-width:520px) {
+
+    .logo-text {
+        font-size: 15px;
+    }
+
+    .main {
+        padding: 43px 5% 20px;
+    }
+
+    .page-intro h1 {
+        font-size: 33px;
+    }
+
+    .page-intro p {
+        font-size: 11px;
+    }
+
+    .featured-highlight {
+        gap: 13px;
+        padding: 17px;
+        align-items: flex-start;
+    }
+
+    .highlight-icon {
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+        font-size: 15px;
+    }
+
+    .highlight-content h3 {
+        font-size: 15px;
+    }
+
+    .highlight-content p {
+        font-size: 10px;
+    }
+
+    .project-card {
+        padding: 21px;
+    }
+
+    .project-card h3 {
+        font-size: 18px;
+    }
+
+    .project-note {
+        padding: 15px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+
+        <div class="logo-mark">
+            <span>JP</span>
+        </div>
+
+        <div class="logo-text">
+            Jayant <span>Pachori.</span>
+        </div>
+
+    </a>
+
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+
+        <i class="fas fa-bars"></i>
+
+    </button>
+
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+
+        <a href="about.html">About</a>
+
+        <a href="skills.html">Skills</a>
+
+        <a href="projects.html" class="active">Projects</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main">
+
+
+    <!-- PAGE INTRO -->
+
+    <section class="page-intro">
+
+        <div class="eyebrow">
+            My Work & Experience
+        </div>
+
+        <h1>
+            Projects & <span>Practical Work.</span>
+        </h1>
+
+        <div class="intro-line"></div>
+
+        <p>
+            A collection of projects and practical work across
+            Data Engineering, Snowflake, Data Analytics,
+            Artificial Intelligence and IoT. Each project
+            represents an opportunity to apply technical
+            concepts to real-world problems.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURED HIGHLIGHT -->
+
+    <section class="featured-highlight">
+
+        <div class="highlight-icon">
+            <i class="fas fa-database"></i>
+        </div>
+
+        <div class="highlight-content">
+
+            <h3>Exploring Enterprise Data Engineering with Snowflake</h3>
+
+            <p>
+                My recent work includes Snowflake-based insurance
+                management and claim management systems using
+                SCD Type 2 logic, along with working on a
+                requirement portal for the company. These
+                experiences have strengthened my understanding
+                of data management and historical data tracking.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFESSIONAL DATA PROJECTS -->
+
+    <section class="projects-section">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                Data Engineering & Snowflake
+            </div>
+
+            <h2>Professional <span>Data Work</span></h2>
+
+            <p class="section-description">
+                Practical work involving Snowflake, SQL,
+                insurance data and historical data management.
+            </p>
+
+        </div>
+
+
+        <div class="projects-grid">
+
+
+            <!-- PROJECT 01 -->
+
+            <article class="project-card">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fas fa-file-shield"></i>
+                    </div>
+
+                    <span class="project-number">01</span>
+
+                </div>
+
+                <div class="project-category">
+                    Snowflake · Data Engineering
+                </div>
+
+                <h3>Insurance Management System</h3>
+
+                <p>
+                    Worked on a Snowflake-based Insurance
+                    Management System implementing SCD Type 2
+                    logic to maintain historical changes in
+                    insurance-related records.
+                </p>
+
+                <div class="project-details">
+
+                    <h4>Key Concepts</h4>
+
+                    <ul>
+                        <li>Historical data tracking using SCD Type 2.</li>
+                        <li>Managing changes across insurance records.</li>
+                        <li>Working with Snowflake and SQL concepts.</li>
+                    </ul>
+
+                </div>
+
+                <div class="tech-stack">
+
+                    <h4>Technologies & Concepts</h4>
+
+                    <div class="tech-tags">
+                        <span>Snowflake</span>
+                        <span>SQL</span>
+                        <span>SCD Type 2</span>
+                        <span>Data Warehousing</span>
+                        <span>Insurance Data</span>
+                    </div>
+
+                </div>
+
+                <div class="project-footer">
+
+                    <span class="project-type">
+                        Professional Work
+                    </span>
+
+                    <span class="project-link">
+                        <i class="fas fa-database"></i>
+                        Snowflake Project
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 02 -->
+
+            <article class="project-card">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+
+                    <span class="project-number">02</span>
+
+                </div>
+
+                <div class="project-category">
+                    Snowflake · Enterprise Data
+                </div>
+
+                <h3>Company Requirement Portal</h3>
+
+                <p>
+                    Worked on a requirement portal for the company
+                    using Snowflake, gaining practical exposure
+                    to enterprise data environments and
+                    requirement-oriented data workflows.
+                </p>
+
+                <div class="project-details">
+
+                    <h4>Focus Areas</h4>
+
+                    <ul>
+                        <li>Working with Snowflake-based data.</li>
+                        <li>Understanding requirement portal workflows.</li>
+                        <li>Applying SQL and data management concepts.</li>
+                    </ul>
+
+                </div>
+
+                <div class="tech-stack">
+
+                    <h4>Technologies & Concepts</h4>
+
+                    <div class="tech-tags">
+                        <span>Snowflake</span>
+                        <span>SQL</span>
+                        <span>Data Management</span>
+                        <span>Data Workflows</span>
+                        <span>Enterprise Systems</span>
+                    </div>
+
+                </div>
+
+                <div class="project-footer">
+
+                    <span class="project-type">
+                        Professional Work
+                    </span>
+
+                    <span class="project-link">
+                        <i class="fas fa-building"></i>
+                        Company Work
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 03 -->
+
+            <article class="project-card">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+
+                    <span class="project-number">03</span>
+
+                </div>
+
+                <div class="project-category">
+                    Snowflake · Insurance Analytics
+                </div>
+
+                <h3>Claim Management System</h3>
+
+                <p>
+                    Worked on a Claim Management System using
+                    Snowflake and SCD Type 2 logic to maintain
+                    historical information and track changes
+                    in claim-related records.
+                </p>
+
+                <div class="project-details">
+
+                    <h4>Key Concepts</h4>
+
+                    <ul>
+                        <li>Implementing historical tracking with SCD Type 2.</li>
+                        <li>Managing changing claim information.</li>
+                        <li>Understanding insurance data workflows.</li>
+                    </ul>
+
+                </div>
+
+                <div class="tech-stack">
+
+                    <h4>Technologies & Concepts</h4>
+
+                    <div class="tech-tags">
+                        <span>Snowflake</span>
+                        <span>SQL</span>
+                        <span>SCD Type 2</span>
+                        <span>Claims Data</span>
+                        <span>Data Warehousing</span>
+                    </div>
+
+                </div>
+
+                <div class="project-footer">
+
+                    <span class="project-type">
+                        Professional Work
+                    </span>
+
+                    <span class="project-link">
+                        <i class="fas fa-database"></i>
+                        Snowflake Project
+                    </span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACADEMIC & PERSONAL PROJECTS -->
+
+    <section class="projects-section">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                Academic & Personal Projects
+            </div>
+
+            <h2>Technical <span>Projects</span></h2>
+
+            <p class="section-description">
+                Projects focused on machine learning,
+                intelligent systems, IoT and practical
+                technology applications.
+            </p>
+
+        </div>
+
+
+        <div class="projects-grid">
+
+
+            <!-- PROJECT 04 -->
+
+            <article class="project-card">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+
+                    <span class="project-number">04</span>
+
+                </div>
+
+                <div class="project-category">
+                    Data Science · IoT · Deep Learning
+                </div>
+
+                <h3>Next Generation Smart Environment Monitoring System</h3>
+
+                <p>
+                    An environment monitoring research project
+                    focused on CO₂ prediction using environmental
+                    parameters, deep learning techniques and
+                    explainable AI.
+                </p>
+
+                <div class="project-details">
+
+                    <h4>Key Features</h4>
+
+                    <ul>
+                        <li>Environmental data analysis and prediction.</li>
+                        <li>CNN and Stacked LSTM modelling approach.</li>
+                        <li>Kalman filtering and SHAP explainability.</li>
+                    </ul>
+
+                </div>
+
+                <div class="tech-stack">
+
+                    <h4>Technologies & Concepts</h4>
+
+                    <div class="tech-tags">
+                        <span>Python</span>
+                        <span>IoT</span>
+                        <span>CNN</span>
+                        <span>LSTM</span>
+                        <span>SHAP</span>
+                        <span>Kalman Filter</span>
+                        <span>Machine Learning</span>
+                    </div>
+
+                </div>
+
+                <div class="project-footer">
+
+                    <span class="project-type">
+                        Academic Research
+                    </span>
+
+                    <a href="https://www.linkedin.com/in/jayant-pachori-44b763275"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Profile
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 05 -->
+
+            <article class="project-card">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+
+                    <span class="project-number">05</span>
+
+                </div>
+
+                <div class="project-category">
+                    Cybersecurity · IoT
+                </div>
+
+                <h3>Secure IoT Monitoring</h3>
+
+                <p>
+                    A secure IoT communication concept focused
+                    on improving data protection through
+                    lightweight cryptographic techniques
+                    and secure communication methods.
+                </p>
+
+                <div class="project-details">
+
+                    <h4>Key Concepts</h4>
+
+                    <ul>
+                        <li>Secure IoT communication.</li>
+                        <li>Lightweight cryptography concepts.</li>
+                        <li>Data integrity and secure transmission.</li>
+                    </ul>
+
+                </div>
+
+                <div class="tech-stack">
+
+                    <h4>Technologies & Concepts</h4>
+
+                    <div class="tech-tags">
+                        <span>Ascon</span>
+                        <span>ECC</span>
+                        <span>SHA-3</span>
+                        <span>IoT</span>
+                        <span>Cryptography</span>
+                        <span>Security</span>
+                    </div>
+
+                </div>
+
+                <div class="project-footer">
+
+                    <span class="project-type">
+                        Technical Project
+                    </span>
+
+                    <a href="https://www.linkedin.com/in/jayant-pachori-44b763275"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Profile
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 06 -->
+
+            <article class="project-card">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+
+                    <span class="project-number">06</span>
+
+                </div>
+
+                <div class="project-category">
+                    Arduino · IoT · Automation
+                </div>
+
+                <h3>Smart Waste Segregator</h3>
+
+                <p>
+                    An IoT-based smart waste management concept
+                    using Arduino and ultrasonic sensors to
+                    monitor waste levels and support
+                    efficient waste collection.
+                </p>
+
+                <div class="project-details">
+
+                    <h4>Key Features</h4>
+
+                    <ul>
+                        <li>Sensor-based waste-level monitoring.</li>
+                        <li>Arduino-based hardware implementation.</li>
+                        <li>IoT concepts for smart waste management.</li>
+                    </ul>
+
+                </div>
+
+                <div class="tech-stack">
+
+                    <h4>Technologies & Concepts</h4>
+
+                    <div class="tech-tags">
+                        <span>Arduino</span>
+                        <span>IoT</span>
+                        <span>Ultrasonic Sensors</span>
+                        <span>C++</span>
+                        <span>Embedded Systems</span>
+                    </div>
+
+                </div>
+
+                <div class="project-footer">
+
+                    <span class="project-type">
+                        Academic Project
+                    </span>
+
+                    <a href="https://www.linkedin.com/in/jayant-pachori-44b763275"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Profile
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- PROJECT NOTE -->
+
+        <div class="project-note">
+
+            <i class="fas fa-circle-info"></i>
+
+            <p>
+                Some professional projects are based on company
+                work and are presented at a high level to respect
+                internal information. The descriptions focus on
+                the technologies and concepts involved rather
+                than confidential implementation details.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 <span>Jayant Pachori.</span> All Rights Reserved.
+        </p>
+
+        <p>
+            Designed with passion for Data & Technology.
+        </p>
+
+    </footer>
+
+</main>
+
+
+<!-- =========================
+     MOBILE NAVIGATION
+========================= -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const menuIcon = menuToggle.querySelector("i");
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("show");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuIcon.classList.toggle("fa-bars", !isOpen);
+    menuIcon.classList.toggle("fa-xmark", isOpen);
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("show");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuIcon.classList.add("fa-bars");
+        menuIcon.classList.remove("fa-xmark");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

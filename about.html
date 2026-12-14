@@ -1,0 +1,1651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#100d0a">
+<meta name="description" content="About Jayant Pachori - Data Engineer, Data Analyst and Data Science student at NIIT University.">
+
+<title>About Me | Jayant Pachori</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+:root {
+    --ink: #100d0a;
+    --ink-soft: #19130f;
+    --cream: #f1e8d9;
+    --muted: #b9aa97;
+    --gold: #c49a63;
+    --gold-light: #e0bd8d;
+    --line: rgba(224,189,141,.20);
+    --card: rgba(255,255,255,.035);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.page-wrapper {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 15%,
+            rgba(151,98,52,.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 5% 75%,
+            rgba(151,98,52,.08),
+            transparent 35%
+        ),
+        var(--ink);
+}
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(196,154,99,.045);
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+    top: 30%;
+    right: -150px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    min-height: 70px;
+
+    padding: 0 clamp(28px, 5vw, 75px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--line);
+
+    background: rgba(16,13,10,.92);
+    backdrop-filter: blur(15px);
+}
+
+
+/* LOGO */
+
+.monogram {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold-light);
+
+    font: 600 15px "Playfair Display", serif;
+
+    transform: rotate(45deg);
+}
+
+.monogram span {
+    transform: rotate(-45deg);
+}
+
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 32px);
+}
+
+.nav-links a {
+    position: relative;
+    padding: 9px 0;
+
+    color: #d3c7b8;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+
+    transition: .3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold-light);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+
+    bottom: 2px;
+    left: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold-light);
+
+    transition: width .3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--line);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--cream);
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main {
+    position: relative;
+    z-index: 1;
+
+    width: min(1180px, 100%);
+    margin: auto;
+
+    padding: 65px 45px 55px;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--gold-light);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.section-heading h1 {
+    margin-top: 17px;
+
+    font: 500 clamp(38px, 4.5vw, 55px)/1.15
+        "Playfair Display", serif;
+
+    color: var(--cream);
+    letter-spacing: -1px;
+}
+
+.section-heading h1 span {
+    color: var(--gold-light);
+}
+
+.section-heading .line {
+    width: 55px;
+    height: 2px;
+
+    margin-top: 18px;
+
+    background: var(--gold);
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro {
+    max-width: 730px;
+
+    margin-top: 18px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   ABOUT HERO
+========================================= */
+
+.about-container {
+    display: grid;
+
+    grid-template-columns: 340px 1fr;
+
+    gap: 35px;
+
+    align-items: stretch;
+}
+
+
+/* PROFILE IMAGE */
+
+.about-image {
+    position: relative;
+    min-height: 450px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--line);
+    border-radius: 4px;
+
+    background: var(--ink-soft);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    inset: 0;
+
+    object-fit: cover;
+    object-position: center 20%;
+
+    filter: saturate(.78) brightness(.88);
+
+    transition: transform .6s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.045);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 45% 0 0;
+
+    background: linear-gradient(
+        transparent,
+        rgba(16,13,10,.92)
+    );
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 23px;
+    left: 22px;
+    right: 22px;
+}
+
+.image-caption small {
+    display: block;
+
+    color: var(--gold-light);
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.image-caption h3 {
+    margin-top: 6px;
+
+    color: var(--cream);
+
+    font: 500 23px "Playfair Display", serif;
+}
+
+
+/* ABOUT CONTENT CARD */
+
+.about-card {
+    padding: 35px;
+
+    border: 1px solid var(--line);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.045),
+            rgba(255,255,255,.015)
+        );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition: border-color .3s ease;
+}
+
+.about-card:hover {
+    border-color: rgba(196,154,99,.5);
+}
+
+.card-label {
+    color: var(--gold-light);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.about-card h2 {
+    margin: 14px 0 18px;
+
+    font: 500 clamp(25px, 3vw, 34px)/1.3
+        "Playfair Display", serif;
+
+    color: var(--cream);
+}
+
+.about-card h2 span {
+    color: var(--gold-light);
+}
+
+.about-card p {
+    color: #c2b5a5;
+
+    font-size: 12px;
+    line-height: 2;
+
+    margin-bottom: 14px;
+}
+
+
+/* =========================================
+   PROFILE INFORMATION
+========================================= */
+
+.info-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0,1fr));
+
+    gap: 12px;
+
+    margin-top: 17px;
+}
+
+.info-box {
+    min-height: 67px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    background: rgba(255,255,255,.035);
+
+    border: 1px solid rgba(224,189,141,.10);
+
+    transition: .3s ease;
+}
+
+.info-box:hover {
+    background: rgba(196,154,99,.09);
+    border-color: var(--line);
+    transform: translateY(-3px);
+}
+
+.info-box i {
+    width: 29px;
+    height: 29px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 50%;
+
+    color: var(--gold-light);
+    font-size: 11px;
+
+    flex-shrink: 0;
+}
+
+.info-box small {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.info-box strong {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--cream);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   CURRENT PROFESSIONAL ROLE
+========================================= */
+
+.career-section {
+    margin-top: 75px;
+}
+
+.section-subtitle {
+    margin-top: 12px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.career-card {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 65px 1fr auto;
+
+    align-items: center;
+
+    gap: 22px;
+
+    margin-top: 27px;
+
+    padding: 25px 28px;
+
+    border: 1px solid var(--line);
+
+    background: rgba(255,255,255,.025);
+
+    transition: .3s ease;
+}
+
+.career-card:hover {
+    border-color: rgba(196,154,99,.55);
+    background: rgba(196,154,99,.045);
+    transform: translateY(-3px);
+}
+
+.career-icon {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+
+    color: var(--gold-light);
+
+    font-size: 21px;
+}
+
+.career-details small {
+    display: block;
+
+    color: var(--gold-light);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.career-details h3 {
+    margin-top: 7px;
+
+    font: 500 21px "Playfair Display", serif;
+
+    color: var(--cream);
+}
+
+.career-details p {
+    margin-top: 8px;
+
+    max-width: 650px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.career-tag {
+    padding: 8px 13px;
+
+    border: 1px solid var(--line);
+
+    color: var(--gold-light);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   AREAS OF INTEREST
+========================================= */
+
+.interests-section {
+    margin-top: 70px;
+}
+
+.interest-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0,1fr));
+
+    gap: 16px;
+
+    margin-top: 26px;
+}
+
+.interest-card {
+    padding: 24px 21px;
+
+    min-height: 170px;
+
+    border: 1px solid var(--line);
+
+    background: var(--card);
+
+    transition: .3s ease;
+}
+
+.interest-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    background: rgba(196,154,99,.06);
+}
+
+.interest-card i {
+    color: var(--gold-light);
+
+    font-size: 21px;
+
+    margin-bottom: 19px;
+}
+
+.interest-card h3 {
+    color: var(--cream);
+
+    font: 500 18px "Playfair Display", serif;
+
+    margin-bottom: 9px;
+}
+
+.interest-card p {
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   PERSONAL APPROACH
+========================================= */
+
+.approach-section {
+    margin-top: 70px;
+
+    padding: 32px;
+
+    border-left: 2px solid var(--gold);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(196,154,99,.09),
+            rgba(196,154,99,.015)
+        );
+}
+
+.approach-section h2 {
+    color: var(--cream);
+
+    font: 500 25px "Playfair Display", serif;
+}
+
+.approach-section p {
+    max-width: 780px;
+
+    margin-top: 12px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    position: relative;
+    z-index: 1;
+
+    width: min(1180px, 100%);
+
+    margin: auto;
+
+    padding: 22px 45px;
+
+    border-top: 1px solid var(--line);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.footer p span {
+    color: var(--gold-light);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 17px;
+}
+
+.footer-socials a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s ease;
+}
+
+.footer-socials a:hover {
+    color: var(--gold-light);
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media(max-width: 950px) {
+
+    .main {
+        padding: 55px 30px;
+    }
+
+    .about-container {
+        grid-template-columns: 280px 1fr;
+        gap: 22px;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    .about-image {
+        min-height: 430px;
+    }
+
+    .career-card {
+        grid-template-columns: 55px 1fr;
+    }
+
+    .career-tag {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .interest-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media(max-width: 650px) {
+
+    .topbar {
+        min-height: 66px;
+        padding: 0 22px;
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .nav-links {
+        position: absolute;
+
+        top: 66px;
+        left: 16px;
+        right: 16px;
+
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 10px 17px;
+
+        border: 1px solid var(--line);
+
+        background: rgba(16,13,10,.98);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 0;
+    }
+
+    .main {
+        padding: 48px 22px;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-heading h1 {
+        font-size: 42px;
+    }
+
+    .intro {
+        font-size: 12px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .about-image {
+        min-height: 380px;
+        max-width: 100%;
+    }
+
+    .about-image img {
+        object-position: center 22%;
+    }
+
+    .about-card {
+        padding: 25px 21px;
+    }
+
+    .about-card h2 {
+        font-size: 27px;
+    }
+
+    .about-card p {
+        font-size: 11px;
+    }
+
+    .career-section,
+    .interests-section {
+        margin-top: 55px;
+    }
+
+    .career-card {
+        grid-template-columns: 45px 1fr;
+        gap: 15px;
+        padding: 20px 16px;
+    }
+
+    .career-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 17px;
+    }
+
+    .career-details h3 {
+        font-size: 18px;
+    }
+
+    .career-details p {
+        font-size: 10px;
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .interest-card {
+        min-height: 160px;
+        padding: 19px 15px;
+    }
+
+    .interest-card h3 {
+        font-size: 16px;
+    }
+
+    .approach-section {
+        margin-top: 50px;
+        padding: 24px 20px;
+    }
+
+    .approach-section h2 {
+        font-size: 22px;
+    }
+
+    .footer {
+        padding: 20px 22px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media(max-width: 390px) {
+
+    .main {
+        padding: 40px 17px;
+    }
+
+    .section-heading h1 {
+        font-size: 36px;
+    }
+
+    .about-image {
+        min-height: 330px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interest-card {
+        min-height: 140px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="page-wrapper">
+
+<div class="background-glow"></div>
+
+
+<!-- =====================================
+     NAVIGATION
+====================================== -->
+
+<header class="topbar">
+
+    <a href="index.html" class="monogram" aria-label="Home">
+        <span>JP</span>
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+    >
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+
+        <a href="about.html" class="active">About Me</a>
+
+        <a href="skills.html">Skills & Education</a>
+
+        <a href="projects.html">Projects</a>
+
+        <a href="contact.html">Contact Me</a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================
+     MAIN CONTENT
+====================================== -->
+
+<main class="main">
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="section-heading">
+
+        <p class="eyebrow">
+            Get to know me
+        </p>
+
+        <h1>
+            About <span>Me.</span>
+        </h1>
+
+        <div class="line"></div>
+
+        <p class="intro">
+
+            I'm Jayant Pachori, a Computer Science student specializing
+            in Data Science at NIIT University. I'm interested in
+            building reliable data solutions, exploring modern
+            data platforms and transforming raw information into
+            meaningful insights.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================
+         ABOUT PROFILE SECTION
+    ================================== -->
+
+    <section class="about-container">
+
+
+        <!-- PROFILE IMAGE -->
+
+        <div class="about-image">
+
+            <img
+                src="images/Myy.png"
+                alt="Jayant Pachori"
+            >
+
+            <div class="image-overlay"></div>
+
+            <div class="image-caption">
+
+                <small>
+                    Data · Technology · Innovation
+                </small>
+
+                <h3>
+                    Jayant Pachori
+                </h3>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ABOUT INFORMATION -->
+
+        <div class="about-card">
+
+            <span class="card-label">
+                A little about my journey
+            </span>
+
+            <h2>
+                Exploring Data.
+                <span>Building What's Next.</span>
+            </h2>
+
+            <p>
+
+                My journey in technology started with an interest
+                in programming, problem-solving and understanding
+                how applications work behind the scenes.
+
+            </p>
+
+            <p>
+
+                Over time, my interests have grown towards
+                Data Engineering and Data Analytics. I enjoy
+                working with Python and SQL, exploring data
+                processing techniques and understanding how
+                data moves through modern platforms.
+
+            </p>
+
+            <p>
+
+                Currently, I am working as a Data & Business
+                Intelligence Intern at ValueMomentum, where I am
+                gaining exposure to the Property & Casualty
+                insurance domain, Data & BI workflows and
+                Snowflake-focused data concepts.
+
+            </p>
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="info-grid">
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    <div>
+
+                        <small>Education</small>
+
+                        <strong>B.Tech CSE</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-university"></i>
+
+                    <div>
+
+                        <small>University</small>
+
+                        <strong>NIIT University</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-database"></i>
+
+                    <div>
+
+                        <small>Specialization</small>
+
+                        <strong>Data Science</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                    <div>
+
+                        <small>Current Role</small>
+
+                        <strong>Data & BI Intern</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-building"></i>
+
+                    <div>
+
+                        <small>Organization</small>
+
+                        <strong>ValueMomentum</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <div>
+
+                        <small>Career Interest</small>
+
+                        <strong>Data Engineering</strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         PROFESSIONAL EXPERIENCE
+    ================================== -->
+
+    <section class="career-section">
+
+        <p class="eyebrow">
+            Professional journey
+        </p>
+
+        <h2 style="
+            margin-top:14px;
+            font:500 clamp(27px,3vw,36px) 'Playfair Display',serif;
+        ">
+            Where I'm learning & growing
+        </h2>
+
+        <p class="section-subtitle">
+
+            My current professional experience and exposure
+            to real-world data and business workflows.
+
+        </p>
+
+
+        <!-- VALUEMOMENTUM -->
+
+        <div class="career-card">
+
+            <div class="career-icon">
+
+                <i class="fa-solid fa-building"></i>
+
+            </div>
+
+
+            <div class="career-details">
+
+                <small>
+                    Current Internship · Data & BI
+                </small>
+
+                <h3>
+                    ValueMomentum
+                </h3>
+
+                <p>
+
+                    Working within the Data & Business Intelligence
+                    domain, gaining practical exposure to
+                    Property & Casualty insurance concepts,
+                    data workflows and Snowflake-related learning.
+
+                    Developing my understanding of how data
+                    supports business intelligence and
+                    enterprise decision-making.
+
+                </p>
+
+            </div>
+
+
+            <span class="career-tag">
+                Intern
+            </span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         AREAS OF INTEREST
+    ================================== -->
+
+    <section class="interests-section">
+
+        <p class="eyebrow">
+            What drives me
+        </p>
+
+        <h2 style="
+            margin-top:14px;
+            font:500 clamp(27px,3vw,36px) 'Playfair Display',serif;
+        ">
+            Areas of Interest
+        </h2>
+
+        <p class="section-subtitle">
+
+            Technologies and domains I enjoy exploring
+            and continuously improving in.
+
+        </p>
+
+
+        <div class="interest-grid">
+
+
+            <!-- DATA ENGINEERING -->
+
+            <div class="interest-card">
+
+                <i class="fa-solid fa-database"></i>
+
+                <h3>
+                    Data Engineering
+                </h3>
+
+                <p>
+
+                    Exploring data pipelines, data processing,
+                    ETL concepts and modern data platforms.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- DATA ANALYTICS -->
+
+            <div class="interest-card">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <h3>
+                    Data Analytics
+                </h3>
+
+                <p>
+
+                    Understanding datasets, discovering patterns
+                    and converting information into useful insights.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- SNOWFLAKE -->
+
+            <div class="interest-card">
+
+                <i class="fa-solid fa-snowflake"></i>
+
+                <h3>
+                    Snowflake
+                </h3>
+
+                <p>
+
+                    Learning cloud data warehousing,
+                    SQL-based data workflows and
+                    modern data platform concepts.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- PYTHON -->
+
+            <div class="interest-card">
+
+                <i class="fa-brands fa-python"></i>
+
+                <h3>
+                    Python & SQL
+                </h3>
+
+                <p>
+
+                    Working with programming, databases,
+                    data manipulation and analytical workflows.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- MACHINE LEARNING -->
+
+            <div class="interest-card">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h3>
+                    AI & Machine Learning
+                </h3>
+
+                <p>
+
+                    Exploring predictive modelling,
+                    machine learning algorithms and
+                    data-driven applications.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- DEVELOPMENT -->
+
+            <div class="interest-card">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>
+                    Software Development
+                </h3>
+
+                <p>
+
+                    Building practical applications
+                    and understanding backend systems
+                    and application development.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         PERSONAL APPROACH
+    ================================== -->
+
+    <section class="approach-section">
+
+        <h2>
+            My Approach to Technology
+        </h2>
+
+        <p>
+
+            I believe good technology is not just about writing code.
+            It is about understanding problems, working with the right
+            data and building solutions that are reliable and useful.
+
+            I enjoy learning through practical projects, exploring
+            new technologies and continuously improving my
+            technical and problem-solving skills.
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================
+     FOOTER
+====================================== -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 <span>Jayant Pachori.</span> All Rights Reserved.
+    </p>
+
+
+    <div class="footer-socials">
+
+        <a
+            href="https://github.com/JayantPachori-coder"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+        >
+            <i class="fa-brands fa-github"></i>
+        </a>
+
+
+        <a
+            href="https://www.linkedin.com/in/jayant-pachori-44b763275"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+        >
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+
+        <a
+            href="https://x.com/JayantPac12218"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+        >
+            <i class="fa-brands fa-x-twitter"></i>
+        </a>
+
+
+        <a
+            href="https://www.instagram.com/jp16_official"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+        >
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+    </div>
+
+</footer>
+
+
+</div>
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navLinks = document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+
+/* CLOSE MOBILE MENU AFTER NAVIGATION */
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation"
+        );
+
+        menuToggle.innerHTML =
+            '<i class="fa-solid fa-bars"></i>';
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
